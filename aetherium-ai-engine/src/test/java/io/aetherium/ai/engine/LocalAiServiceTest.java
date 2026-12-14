@@ -3,6 +3,8 @@ package io.aetherium.ai.engine;
 import io.aetherium.ai.api.*;
 import io.aetherium.ai.security.CapabilityAllowListAuthorizationService;
 import io.aetherium.ai.security.DenyByDefaultAuthorizationService;
+import io.aetherium.ai.security.InMemoryAuditSink;
+import io.aetherium.ai.security.DenyAllApprovalGate;
 import org.junit.jupiter.api.Test;
 import java.util.Map;
 import java.util.Set;
