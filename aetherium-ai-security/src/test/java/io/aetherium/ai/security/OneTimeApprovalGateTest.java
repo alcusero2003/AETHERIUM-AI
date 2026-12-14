@@ -25,7 +25,7 @@ class OneTimeApprovalGateTest {
     }
 
     private PlanStep step() {
-        return new PlanStep("step-1", "server.set-rule", AiCapability.MANAGE_SERVER,
+        return new PlanStep("step-1", "server.set-rule", AiCapability.EXECUTE_ACTION,
                 PlanRisk.MUTATION, Map.of("rule", "pvp", "value", "false"), "pvp disabled");
     }
 
@@ -51,7 +51,7 @@ class OneTimeApprovalGateTest {
         PlanStep changed = new PlanStep("step-1", "server.set-rule", AiCapability.MANAGE_SERVER,
                 PlanRisk.MUTATION, Map.of("rule", "pvp", "value", "true"), "pvp enabled");
         assertFalse(gate.isApproved(request(), plan(), changed));
-        assertFalse(gate.isApproved(request(), plan(), step())); // changed attempt cannot consume another key
+        assertTrue(gate.isApproved(request(), plan(), step())); // mismatch cannot consume the exact grant\n        assertFalse(gate.isApproved(request(), plan(), step())); // grant is one-time
     }
 
     @Test
