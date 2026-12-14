@@ -1,4 +1,5 @@
 dependencies {
     api project(':aetherium-ai-api')
     implementation project(':aetherium-ai-security')
+    implementation project(':aetherium-ai-provider-spi')
 }
