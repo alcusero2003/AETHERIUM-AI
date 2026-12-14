@@ -5,39 +5,42 @@ This roadmap records intended work; a milestone is complete only after implement
 ## Phase 0 — Foundation
 - [x] Initialize repository and define ecosystem boundaries.
 - [x] Define hybrid architecture, optional integrations and security principles.
-- [ ] Implement module contracts and project manifest validation.
-- [ ] Add CI and build verification.
-- [ ] Establish compatibility/versioning policy with AETHERIUM-CORE.
+- [ ] Complete compatibility/versioning policy with AETHERIUM-CORE.
 
 ## Advanced mode — staged implementation
-- [x] Document the advanced-mode architecture, provider independence, bounded agent cycle and security gates (`docs/ADVANCED_MODE.md`).
-- [ ] Implement typed plans, steps, results, capability descriptors and execution budgets.
-- [ ] Build the offline local agent runtime and verifier; start with read-only tools.
-- [ ] Complete scoped memory, authorization, approvals and audit tests.
-- [ ] Add provider routing with mock provider, timeout/fallback tests and optional Claude adapter.
-- [ ] Add multimodal contracts and platform adapters after the core runtime is validated.
+- [x] Document advanced-mode architecture, provider independence and security gates.
+- [x] Add typed request identity/scope, plan, step, risk, result and execution-budget contracts.
+- [x] Implement the first offline deterministic planner and bounded read-only executor.
+- [x] Add a trusted tool registry and postcondition verifier.
+- [x] Add deny-by-default and explicit capability allow-list authorization implementations.
+- [x] Add process-local scoped memory prototype with isolation/deletion tests.
+- [x] Add initial engine and memory unit tests; CI verification is tracked per commit.
+- [ ] Add audit events and approval workflow before enabling any mutation.
+- [ ] Add cancellation and enforceable per-tool execution timeouts.
+- [ ] Add provider routing, mock-provider tests, timeout/fallback behavior and optional Claude adapter.
+- [ ] Add multimodal contracts and platform adapters after core runtime validation.
 
 ## Phase 1 — API and local engine
-- [ ] Define request/response, context, capability and result contracts.
-- [ ] Implement deterministic local rule engine and diagnostics.
-- [ ] Add cancellation, timeouts and bounded execution.
-- [ ] Add API compatibility tests.
+- [x] Define initial request/response, capability, plan and result contracts.
+- [x] Implement deterministic read-only local execution baseline.
+- [ ] Expand diagnostics, classification and planning quality.
+- [ ] Add API compatibility tests and stable contract versioning.
 
 ## Phase 2 — Security and memory
-- [ ] Implement scoped memory interfaces and retention policies.
-- [ ] Implement permission/capability checks and approval workflow.
-- [ ] Implement audit events and privacy-safe logging.
-- [ ] Add security tests.
+- [x] Add basic scoped memory abstraction and development implementation.
+- [x] Add authorization interface and deny-by-default behavior.
+- [ ] Add durable storage, authenticated scope ownership, retention and deletion policies.
+- [ ] Implement approvals, audit trail and security test suite.
 
 ## Phase 3 — Provider and SDK
-- [ ] Implement provider SPI and at least one optional provider adapter.
-- [ ] Add fallback behavior for unavailable providers.
-- [ ] Publish SDK integration examples.
+- [ ] Implement provider routing and mock provider.
+- [ ] Add timeout, retry and honest fallback behavior.
+- [ ] Add optional Claude adapter after provider contracts are stable.
 - [ ] Verify that credentials remain server-side.
 
 ## Phase 4 — Ecosystem adapters
-- [ ] Paper adapter.
-- [ ] Fabric adapter and server-authoritative messaging contracts.
+- [ ] Paper adapter with server-authoritative permission checks.
+- [ ] Fabric adapter and validated protocol contracts.
 - [ ] Passive resource-pack manifest validation.
 - [ ] Compatibility tests with CORE and representative projects.
 
