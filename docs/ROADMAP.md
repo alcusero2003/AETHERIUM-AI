@@ -17,7 +17,11 @@ This roadmap records intended work; a milestone is complete only after implement
 - [x] Add initial engine and memory unit tests; initial CI runs passed.
 - [x] Add optional provider routing gated by explicit GENERATE_TEXT capability, with timeout and local fallback rules.
 - [ ] Validate provider routing and fallback tests on the latest CI run.
-- [ ] Add audit events and approval workflow before enabling any mutation.
+- [x] Add metadata-only audit events and bounded in-memory audit prototype.
+- [x] Add approval-gate contract bound to actor/scope/plan/step with deny-all default.
+- [x] Keep all mutation execution disabled even when an approval adapter reports approval.
+- [ ] Replace process-local audit with durable, access-controlled storage and retention policies.
+- [ ] Add authenticated platform approval adapter with expiry and one-time token consumption.
 - [ ] Add enforceable per-tool cancellation and execution timeouts.
 - [ ] Add an optional Claude adapter after provider contracts are stable.
 - [ ] Add multimodal contracts and platform adapters after core runtime validation.
