@@ -7,6 +7,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.time.ZoneId;
 import java.util.Map;
 import java.util.Set;
 
@@ -43,7 +44,7 @@ class OneTimeApprovalGateTest {
     }
 
     @Test
-    void rejectsChangedTargetAndExpiredGrant() {
+    void rejectsChangedTargetWithoutConsumingExactGrant() {
         OneTimeApprovalGate gate = new OneTimeApprovalGate(
                 Clock.fixed(NOW, ZoneOffset.UTC));
         gate.grantAfterAuthentication(request(), plan(), step(), Duration.ofSeconds(30));
@@ -63,4 +64,22 @@ class OneTimeApprovalGateTest {
         assertThrows(IllegalArgumentException.class, () ->
                 gate.grantAfterAuthentication(request(), plan(), step(), Duration.ofMinutes(11)));
     }
+    @Test
+    void rejectsExpiredGrant() {
+        MutableClock clock = new MutableClock(NOW);
+        OneTimeApprovalGate gate = new OneTimeApprovalGate(clock);
+        gate.grantAfterAuthentication(request(), plan(), step(), Duration.ofSeconds(30));
+        clock.advance(Duration.ofSeconds(31));
+        assertFalse(gate.isApproved(request(), plan(), step()));
+    }
+
+    private static final class MutableClock extends Clock {
+        private Instant instant;
+        private MutableClock(Instant instant) { this.instant = instant; }
+        void advance(Duration duration) { instant = instant.plus(duration); }
+        @Override public ZoneId getZone() { return ZoneOffset.UTC; }
+        @Override public Clock withZone(ZoneId zone) { return this; }
+        @Override public Instant instant() { return instant; }
+    }
+
 }
