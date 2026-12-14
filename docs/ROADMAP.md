@@ -9,6 +9,14 @@ This roadmap records intended work; a milestone is complete only after implement
 - [ ] Add CI and build verification.
 - [ ] Establish compatibility/versioning policy with AETHERIUM-CORE.
 
+## Advanced mode — staged implementation
+- [x] Document the advanced-mode architecture, provider independence, bounded agent cycle and security gates (`docs/ADVANCED_MODE.md`).
+- [ ] Implement typed plans, steps, results, capability descriptors and execution budgets.
+- [ ] Build the offline local agent runtime and verifier; start with read-only tools.
+- [ ] Complete scoped memory, authorization, approvals and audit tests.
+- [ ] Add provider routing with mock provider, timeout/fallback tests and optional Claude adapter.
+- [ ] Add multimodal contracts and platform adapters after the core runtime is validated.
+
 ## Phase 1 — API and local engine
 - [ ] Define request/response, context, capability and result contracts.
 - [ ] Implement deterministic local rule engine and diagnostics.
