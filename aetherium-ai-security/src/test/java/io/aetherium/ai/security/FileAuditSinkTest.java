@@ -7,6 +7,8 @@ import org.junit.jupiter.api.Test;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -27,10 +29,14 @@ class FileAuditSinkTest {
 
         var lines = Files.readAllLines(log);
         assertEquals(2, lines.size());
-        assertTrue(lines.get(0).contains("STEP_PROPOSED"));
-        assertTrue(lines.get(1).contains("COMPLETED"));
+        assertEquals("STEP_PROPOSED", decode(lines.get(0).split("\\t", -1)[9]));
+        assertEquals("COMPLETED", decode(lines.get(1).split("\\t", -1)[9]));
         assertFalse(lines.get(1).contains("actor\t2"));
         assertEquals(10, lines.get(1).split("\\t", -1).length);
+    }
+
+    private static String decode(String value) {
+        return new String(Base64.getUrlDecoder().decode(value), StandardCharsets.UTF_8);
     }
 
     @Test
