@@ -70,8 +70,10 @@ public final class LocalAiService implements AiService {
 
                 if (step.risk() != PlanRisk.READ_ONLY) {
                     boolean approved = approvals.isApproved(request, plan, step);
-                    audit(request, plan, step, approved ? "APPROVAL_PRESENT_BUT_MUTATIONS_DISABLED"
-                            : "APPROVAL_REQUIRED");
+                    if (!audit(request, plan, step, approved ? "APPROVAL_PRESENT_BUT_MUTATIONS_DISABLED"
+                            : "APPROVAL_REQUIRED")) {
+                        return response(AiResponse.Status.ERROR, "Audit storage unavailable; execution stopped", results);
+                    }
                     return response(AiResponse.Status.REFUSED,
                             approved ? "Mutation execution is disabled in this release"
                                     : "Explicit approval required; mutation execution is disabled",
