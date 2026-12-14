@@ -57,7 +57,7 @@ El constructor inteligente de Minecraft se desarrollará más adelante en un rep
 - CI para compilación, pruebas y validación de manifiestos.
 - No publicar versiones estables ni integrar cambios sin revisión.
 
-Consulta `docs/ARCHITECTURE.md`, `docs/SECURITY.md`, `docs/INTEGRATION.md` y `docs/ROADMAP.md`.
+Consulta `docs/ARCHITECTURE.md`, `docs/ADVANCED_MODE.md`, `docs/SECURITY.md`, `docs/INTEGRATION.md` y `docs/ROADMAP.md`. El diseño del modo avanzado define un agente acotado, razonamiento local primero, proveedores opcionales, herramientas tipadas, memoria aislada, verificación y autorización por acción.
 
 ## Estado real
 
