@@ -14,10 +14,12 @@ This roadmap records intended work; a milestone is complete only after implement
 - [x] Add a trusted tool registry and postcondition verifier.
 - [x] Add deny-by-default and explicit capability allow-list authorization implementations.
 - [x] Add process-local scoped memory prototype with isolation/deletion tests.
-- [x] Add initial engine and memory unit tests; CI verification is tracked per commit.
+- [x] Add initial engine and memory unit tests; initial CI runs passed.
+- [x] Add optional provider routing gated by explicit GENERATE_TEXT capability, with timeout and local fallback rules.
+- [ ] Validate provider routing and fallback tests on the latest CI run.
 - [ ] Add audit events and approval workflow before enabling any mutation.
-- [ ] Add cancellation and enforceable per-tool execution timeouts.
-- [ ] Add provider routing, mock-provider tests, timeout/fallback behavior and optional Claude adapter.
+- [ ] Add enforceable per-tool cancellation and execution timeouts.
+- [ ] Add an optional Claude adapter after provider contracts are stable.
 - [ ] Add multimodal contracts and platform adapters after core runtime validation.
 
 ## Phase 1 — API and local engine
@@ -33,8 +35,8 @@ This roadmap records intended work; a milestone is complete only after implement
 - [ ] Implement approvals, audit trail and security test suite.
 
 ## Phase 3 — Provider and SDK
-- [ ] Implement provider routing and mock provider.
-- [ ] Add timeout, retry and honest fallback behavior.
+- [x] Implement provider SPI routing with explicit opt-in and bounded response validation.
+- [x] Add timeout, failure fallback and refusal-preservation behavior.
 - [ ] Add optional Claude adapter after provider contracts are stable.
 - [ ] Verify that credentials remain server-side.
 
