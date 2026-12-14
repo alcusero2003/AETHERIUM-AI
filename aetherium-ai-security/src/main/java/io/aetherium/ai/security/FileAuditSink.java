@@ -19,6 +19,7 @@ import java.util.Set;
  * Protect the parent directory with operating-system permissions and back it up securely.
  */
 public final class FileAuditSink implements AuditSink {
+    private static final Object JVM_FILE_LOCK = new Object();
     private final Path file;
 
     public FileAuditSink(Path file) {
@@ -48,13 +49,16 @@ public final class FileAuditSink implements AuditSink {
                 event.risk().name(),
                 encode(event.outcome())) + "\n";
         byte[] bytes = line.getBytes(StandardCharsets.UTF_8);
-        try (FileChannel channel = FileChannel.open(file,
-                StandardOpenOption.WRITE, StandardOpenOption.APPEND)) {
-            ByteBuffer buffer = ByteBuffer.wrap(bytes);
-            while (buffer.hasRemaining()) channel.write(buffer);
-            channel.force(true);
-        } catch (IOException failure) {
-            throw new UncheckedIOException("Unable to append audit event", failure);
+        synchronized (JVM_FILE_LOCK) {
+            try (FileChannel channel = FileChannel.open(file,
+                    StandardOpenOption.WRITE, StandardOpenOption.APPEND);
+                 var lock = channel.lock()) {
+                ByteBuffer buffer = ByteBuffer.wrap(bytes);
+                while (buffer.hasRemaining()) channel.write(buffer);
+                channel.force(true);
+            } catch (IOException failure) {
+                throw new UncheckedIOException("Unable to append audit event", failure);
+            }
         }
     }
 
