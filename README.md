@@ -2,7 +2,7 @@
 
 Cerebro de inteligencia compartido para el ecosistema AETHERIUM: plugins, mods cliente, mods servidor y paquetes de recursos.
 
-> Estado: fundación inicial en desarrollo. Las capacidades descritas en la arquitectura son objetivos del proyecto; no deben interpretarse como funciones ya implementadas.
+> Estado: fundación en desarrollo. La rama de trabajo ya incluye un primer agente local determinista de solo lectura, contratos de planificación, registro de herramientas, verificación, autorización y memoria en proceso. No es todavía un modelo generativo ni un agente autónomo completo; consulta `docs/ADVANCED_MODE.md` para conocer los límites.
 
 ## Objetivos
 
