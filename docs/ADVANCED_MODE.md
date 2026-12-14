@@ -87,7 +87,7 @@ Initial deterministic read-only planner, registered tool execution and result ve
 Basic authorization and in-memory scoped storage are implemented. Next: authenticated ownership, durable storage, retention/deletion, audit and explicit approval workflow before any mutation capability.
 
 ### D — Provider routing
-Complete provider SPI routing, timeout/fallback rules and a mock provider. Add Claude only as an optional adapter after the contract is stable.
+A first provider router now exists in the development branch. It calls a provider only when GENERATE_TEXT is explicitly requested, applies a response-size check and timeout, preserves provider refusals, and falls back to local analysis only when ANALYZE is also explicitly authorized. Mock-provider tests are added; latest CI validation is pending. A concrete Claude adapter remains optional future work.
 
 ### E — Multimodal and platform adapters
 Add image/file capability contracts, then Paper/Fabric adapters with least-privilege tools and server-authoritative checks.
