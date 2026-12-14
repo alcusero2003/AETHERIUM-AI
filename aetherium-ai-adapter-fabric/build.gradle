@@ -1,0 +1,6 @@
+dependencies {
+    api project(':aetherium-ai-api')
+    implementation project(':aetherium-ai-sdk')
+}
+
+// Fabric/Minecraft dependencies are intentionally deferred until the adapter implementation phase.

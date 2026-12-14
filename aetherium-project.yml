@@ -1,0 +1,51 @@
+schemaVersion: 1
+id: aetherium-ai
+name: AETHERIUM-AI
+version: 0.1.0
+type: intelligence-platform
+description: Hybrid intelligence API, local engine, memory, security and SDK for the AETHERIUM ecosystem.
+java: 21
+
+ownership:
+  repository: alcusero2003/AETHERIUM-AI
+  accountModel: mixed
+  note: Repositories may be distributed across multiple GitHub accounts; ownership does not determine project type.
+
+integrations:
+  core:
+    project: AETHERIUM-CORE
+    required: false
+    compatibility: ">=0.2.0 <1.0.0"
+  paper:
+    required: false
+  fabric:
+    required: false
+  resourcePacks:
+    required: false
+    mode: passive-manifest-only
+
+capabilities:
+  - universal-ai-api
+  - local-deterministic-engine
+  - optional-external-provider
+  - memory-and-context
+  - capability-security
+  - authorization-and-audit
+  - ecosystem-sdk
+  - paper-adapter
+  - fabric-adapter
+  - passive-resource-pack-manifests
+  - version-and-compatibility-contracts
+
+optionalDependencies:
+  - AETHERIUM-CORE
+  - external-ai-provider
+  - Paper
+  - Fabric
+
+safety:
+  externalProviderRequired: false
+  internetRequiredForCoreFunctions: false
+  resourcePacksMayExecuteCode: false
+  sensitiveActionsRequireAuthorization: true
+  defaultPolicy: deny
