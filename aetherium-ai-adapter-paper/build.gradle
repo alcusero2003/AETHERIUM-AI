@@ -1,0 +1,6 @@
+dependencies {
+    api project(':aetherium-ai-api')
+    implementation project(':aetherium-ai-sdk')
+}
+
+// Paper API dependency is intentionally deferred until the adapter implementation phase.

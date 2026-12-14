@@ -1,0 +1,4 @@
+// Passive metadata/manifest validation only; resource packs never execute AI code.
+dependencies {
+    api project(':aetherium-ai-api')
+}

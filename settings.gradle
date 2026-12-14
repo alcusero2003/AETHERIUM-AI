@@ -1,0 +1,13 @@
+rootProject.name = "AETHERIUM-AI"
+
+include(
+    "aetherium-ai-api",
+    "aetherium-ai-engine",
+    "aetherium-ai-provider-spi",
+    "aetherium-ai-memory",
+    "aetherium-ai-security",
+    "aetherium-ai-sdk",
+    "aetherium-ai-adapter-paper",
+    "aetherium-ai-adapter-fabric",
+    "aetherium-ai-resource-pack"
+)
