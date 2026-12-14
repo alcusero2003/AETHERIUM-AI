@@ -7,5 +7,6 @@ public enum AiCapability {
     READ_EXPOSED_CONTEXT,
     RECOMMEND,
     PROPOSE_ACTION,
-    EXECUTE_ACTION
+    EXECUTE_ACTION,
+    MANAGE_SERVER
 }
