@@ -1,34 +1,26 @@
-plugins {
-    id 'base'
-}
+plugins { id 'base' }
 
 allprojects {
     group = providers.gradleProperty('maven_group').get()
     version = providers.gradleProperty('mod_version').get()
-
-    repositories {
-        mavenCentral()
-    }
+    repositories { mavenCentral() }
 }
 
 subprojects {
     apply plugin: 'java-library'
-
     java {
-        toolchain {
-            languageVersion = JavaLanguageVersion.of(21)
-        }
+        toolchain { languageVersion = JavaLanguageVersion.of(21) }
         withSourcesJar()
     }
-
+    dependencies {
+        testImplementation platform('org.junit:junit-bom:5.11.4')
+        testImplementation 'org.junit.jupiter:junit-jupiter'
+    }
     tasks.withType(JavaCompile).configureEach {
         options.release = 21
         options.encoding = 'UTF-8'
     }
-
-    tasks.withType(Test).configureEach {
-        useJUnitPlatform()
-    }
+    tasks.withType(Test).configureEach { useJUnitPlatform() }
 }
 
 tasks.register('verifyProjectManifest') {
@@ -36,18 +28,11 @@ tasks.register('verifyProjectManifest') {
     description = 'Checks that the universal AETHERIUM project manifest exists.'
     doLast {
         def manifest = file('aetherium-project.yml')
-        if (!manifest.isFile()) {
-            throw new GradleException('Missing aetherium-project.yml')
-        }
+        if (!manifest.isFile()) throw new GradleException('Missing aetherium-project.yml')
         def contents = manifest.getText('UTF-8')
         ['id:', 'type:', 'version:', 'integrations:', 'capabilities:'].each { token ->
-            if (!contents.contains(token)) {
-                throw new GradleException("Manifest is missing required field: ${token}")
-            }
+            if (!contents.contains(token)) throw new GradleException("Manifest is missing required field: ${token}")
         }
     }
 }
-
-tasks.named('check') {
-    dependsOn tasks.named('verifyProjectManifest')
-}
+tasks.named('check') { dependsOn tasks.named('verifyProjectManifest') }
