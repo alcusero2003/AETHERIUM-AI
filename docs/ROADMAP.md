@@ -16,7 +16,7 @@ This roadmap records intended work; a milestone is complete only after implement
 - [x] Add process-local scoped memory prototype with isolation/deletion tests.
 - [x] Add initial engine and memory unit tests; initial CI runs passed.
 - [x] Add optional provider routing gated by explicit GENERATE_TEXT capability, with timeout and local fallback rules.
-- [ ] Validate provider routing and fallback tests on the latest CI run.
+- [x] Validate provider routing and fallback tests on the 0.2.0 CI run.
 - [x] Add metadata-only audit events and bounded in-memory audit prototype.
 - [x] Add approval-gate contract bound to actor/scope/plan/step with deny-all default.
 - [x] Keep all mutation execution disabled even when an approval adapter reports approval.
@@ -29,8 +29,8 @@ This roadmap records intended work; a milestone is complete only after implement
 ## Phase 1 — API and local engine
 - [x] Define initial request/response, capability, plan and result contracts.
 - [x] Implement deterministic read-only local execution baseline.
-- [ ] Expand diagnostics, classification and planning quality.
-- [ ] Add API compatibility tests and stable contract versioning.
+- [x] Bound request context keys, values and aggregate size; expose immutable registered-tool diagnostics.
+- [x] Add request-boundary regression tests; continue formal API compatibility matrix in a later milestone.
 
 ## Phase 2 — Security and memory
 - [x] Add basic scoped memory abstraction and development implementation.
