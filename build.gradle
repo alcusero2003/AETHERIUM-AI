@@ -33,7 +33,7 @@ tasks.register('verifyProjectManifest') {
         ['id:', 'type:', 'version:', 'integrations:', 'capabilities:'].each { token ->
             if (!contents.contains(token)) throw new GradleException("Manifest is missing required field: ${token}")
         }
-        def versionMatcher = contents =~ /(?m)^version:\\s*["']?([^"'\\s]+)["']?\\s*$/
+        def versionMatcher = contents =~ /(?m)^version:\s*["']?([^"'\s]+)["']?\s*$/
         if (!versionMatcher.find()) {
             throw new GradleException('Manifest version is missing or malformed')
         }
