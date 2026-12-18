@@ -1,7 +1,7 @@
 schemaVersion: 1
 id: aetherium-ai
 name: AETHERIUM-AI
-version: 0.1.0
+version: 0.3.0
 type: intelligence-platform
 description: Hybrid intelligence API, local engine, memory, security and SDK for the AETHERIUM ecosystem.
 java: 21
@@ -36,6 +36,8 @@ capabilities:
   - fabric-adapter
   - passive-resource-pack-manifests
   - version-and-compatibility-contracts
+  - bounded-request-validation
+  - fail-closed-audit
 
 optionalDependencies:
   - AETHERIUM-CORE
