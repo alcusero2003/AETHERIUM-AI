@@ -16,6 +16,13 @@ class ToolRegistryTest {
     }
 
     @Test
+    void acceptsNamespacedToolIds() {
+        ToolRegistry registry = new ToolRegistry();
+        registry.register(tool("aetherium:world.inspect"));
+        assertTrue(registry.contains("aetherium:world.inspect"));
+    }
+
+    @Test
     void rejectsMalformedToolIds() {
         ToolRegistry registry = new ToolRegistry();
         assertThrows(IllegalArgumentException.class, () -> registry.register(tool("Local Tool")));
