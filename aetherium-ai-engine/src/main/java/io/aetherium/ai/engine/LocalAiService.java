@@ -93,12 +93,16 @@ public final class LocalAiService implements AiService {
 
                 AgentTool tool = tools.find(step.toolId()).orElse(null);
                 if (tool == null) {
-                    audit(request, plan, step, "TOOL_UNAVAILABLE");
+                    if (!audit(request, plan, step, "TOOL_UNAVAILABLE")) {
+                        return response(AiResponse.Status.ERROR, "Audit storage unavailable; execution stopped", results);
+                    }
                     return response(AiResponse.Status.UNAVAILABLE, "Tool unavailable: " + step.toolId(), results);
                 }
                 ToolResult result = tool.execute(step);
                 if (!verifier.verify(result)) {
-                    audit(request, plan, step, "RESULT_REJECTED");
+                    if (!audit(request, plan, step, "RESULT_REJECTED")) {
+                        return response(AiResponse.Status.ERROR, "Audit storage unavailable; execution stopped", results);
+                    }
                     return response(AiResponse.Status.ERROR, "Tool result failed verification", results);
                 }
                 results.put(step.id(), result.output());
