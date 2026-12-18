@@ -53,4 +53,28 @@ class LocalAiServiceTest {
 
         assertEquals(AiResponse.Status.REFUSED, response.status());
     }
+
+    @Test
+    void failsClosedWhenAuditStorageIsUnavailableBeforeToolExecution() {
+        java.util.concurrent.atomic.AtomicBoolean invoked = new java.util.concurrent.atomic.AtomicBoolean();
+        ToolRegistry tools = new ToolRegistry();
+        tools.register(new AgentTool() {
+            @Override public String id() { return "local.context-summary"; }
+            @Override public ToolResult execute(PlanStep step) {
+                invoked.set(true);
+                return ToolResult.success("should not run");
+            }
+        });
+        LocalAiService service = new LocalAiService(new LocalPlanner(), tools,
+                new CapabilityAllowListAuthorizationService(Set.of(AiCapability.ANALYZE)),
+                new PlanVerifier(), ExecutionBudget.conservativeDefault(),
+                event -> { throw new IllegalStateException("disk unavailable"); },
+                new DenyAllApprovalGate());
+
+        AiResponse response = service.process(request()).toCompletableFuture().join();
+
+        assertEquals(AiResponse.Status.ERROR, response.status());
+        assertTrue(response.content().contains("Audit storage unavailable"));
+        assertFalse(invoked.get());
+    }
 }
