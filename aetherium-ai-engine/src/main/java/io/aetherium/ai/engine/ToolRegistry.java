@@ -7,7 +7,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /** Thread-safe registry; only trusted bootstrap code should register tools. */
 public final class ToolRegistry {
     private static final java.util.regex.Pattern ID =
-            java.util.regex.Pattern.compile("[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*");
+            java.util.regex.Pattern.compile("[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*(?::[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*)?");
     private final Map<String, AgentTool> tools = new ConcurrentHashMap<>();
 
     public void register(AgentTool tool) {
