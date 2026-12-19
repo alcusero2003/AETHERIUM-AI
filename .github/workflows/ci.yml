@@ -1,0 +1,35 @@
+name: AETHERIUM-AI CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.12.1"
+      - name: Build and verify
+        run: gradle clean build verifyProjectManifest --no-daemon
+      - name: Upload compiled AETHERIUM-AI modules
+        uses: actions/upload-artifact@v4
+        with:
+          name: AETHERIUM-AI-0.3.0
+          path: aetherium-*/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 30

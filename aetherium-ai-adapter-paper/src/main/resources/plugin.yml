@@ -1,0 +1,5 @@
+name: AetheriumAI
+version: ${version}
+main: io.aetherium.ai.adapter.paper.AetheriumAiPaperPlugin
+api-version: '1.21'
+description: Local read-only AETHERIUM-AI service provider for Paper and AETHERIUM-CORE.

@@ -1,0 +1,24 @@
+dependencies {
+    api project(':aetherium-ai-api')
+    implementation project(':aetherium-ai-engine')
+    implementation project(':aetherium-ai-security')
+    compileOnly 'io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('plugin.yml') { expand 'version': project.version }
+}
+
+tasks.named('jar') {
+    // Produce one installable Paper plugin JAR with the AI runtime libraries embedded.
+    dependsOn configurations.runtimeClasspath
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    manifest {
+        attributes('Implementation-Title': 'AETHERIUM-AI Paper Adapter',
+                   'Implementation-Version': project.version)
+    }
+}
