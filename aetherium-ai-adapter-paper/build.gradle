@@ -11,6 +11,12 @@ processResources {
 }
 
 tasks.named('jar') {
+    // Produce one installable Paper plugin JAR with the AI runtime libraries embedded.
+    dependsOn configurations.runtimeClasspath
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
     manifest {
         attributes('Implementation-Title': 'AETHERIUM-AI Paper Adapter',
                    'Implementation-Version': project.version)
