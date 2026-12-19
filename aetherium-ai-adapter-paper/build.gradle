@@ -1,6 +1,18 @@
 dependencies {
     api project(':aetherium-ai-api')
-    implementation project(':aetherium-ai-sdk')
+    implementation project(':aetherium-ai-engine')
+    implementation project(':aetherium-ai-security')
+    compileOnly 'io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT'
 }
 
-// Paper API dependency is intentionally deferred until the adapter implementation phase.
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('plugin.yml') { expand 'version': project.version }
+}
+
+tasks.named('jar') {
+    manifest {
+        attributes('Implementation-Title': 'AETHERIUM-AI Paper Adapter',
+                   'Implementation-Version': project.version)
+    }
+}
