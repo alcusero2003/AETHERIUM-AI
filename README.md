@@ -2,7 +2,7 @@
 
 Cerebro de inteligencia compartido para el ecosistema AETHERIUM: plugins, mods cliente, mods servidor y paquetes de recursos.
 
-> Versión de trabajo: 0.3.0. Estado: fundación en desarrollo. Incluye un agente local determinista de solo lectura, contratos de planificación, registro de herramientas, verificación, autorización y memoria en proceso. No es todavía un modelo generativo ni un agente autónomo completo; consulta `docs/ADVANCED_MODE.md` para conocer los límites.
+> Versión de trabajo: 0.3.1. Objetivo de servidor: Paper 26.4.1 / Java 25. Estado: fundación en desarrollo. Incluye un agente local determinista de solo lectura, contratos de planificación, registro de herramientas, verificación, autorización y memoria en proceso. No es todavía un modelo generativo ni un agente autónomo completo; consulta `docs/ADVANCED_MODE.md` para conocer los límites.
 
 ## Objetivos
 - API universal y contratos estables para integrar cualquier proyecto AETHERIUM.
@@ -22,7 +22,7 @@ Cerebro de inteligencia compartido para el ecosistema AETHERIUM: plugins, mods c
 5. Los proveedores externos son opcionales, intercambiables y nunca son la única ruta para funciones esenciales.
 6. La IA puede analizar y recomendar; las acciones sensibles requieren permisos y autorización explícita.
 7. Los cambios del mundo, inventarios, jugadores, archivos críticos y operaciones destructivas deben tener límites, auditoría y confirmación.
-8. Las integraciones se versionan mediante contratos y rangos de compatibilidad, no por asumir que todos los proyectos usan la misma versión.
+8. Las integraciones se versionan mediante contratos y rangos de compatibilidad, no por asumir que todos usan la misma versión.
 9. Los repositorios y cuentas GitHub son mixtos: cualquiera puede alojar plugins, mods, clientes, servidores o recursos. La cuenta propietaria no determina el tipo de proyecto.
 
 ## Arquitectura
@@ -38,6 +38,13 @@ Cerebro de inteligencia compartido para el ecosistema AETHERIUM: plugins, mods c
 | `aetherium-ai-adapter-fabric` | Integración opcional con mods Fabric |
 | `aetherium-ai-resource-pack` | Lectura y validación de manifiestos; nunca ejecuta código del pack |
 
+## Compatibilidad Paper 26.4.1
+- Compilación con JDK 25 y Gradle 9.9.4.
+- API de compilación: `io.papermc.paper:paper-api:26.4.1.build.+`.
+- `plugin.yml` declara `api-version: '26.4.1'`.
+- El JAR instalable es `aetherium-ai-adapter-paper-0.3.1.jar`; incorpora las dependencias runtime del motor local, API y seguridad. No instalar los JAR de módulos internos por separado.
+- Esta compatibilidad de compilación debe completarse con una prueba de arranque en un servidor Paper 26.4.1 real.
+
 ## Integración real con AETHERIUM-CORE 0.3.0
 El adaptador Paper registra `io.aetherium.ai.api.AiService` como servicio de Bukkit. CORE detecta el proveedor opcionalmente mediante el classloader del plugin, sin enlazar ni duplicar clases de AI. CORE ofrece `/aetherium status` y `/aetherium ai analyze <consulta>`; la consulta solo expone nombre/versión del servidor y jugadores conectados. La ausencia o incompatibilidad de AI no impide iniciar CORE.
 
@@ -47,7 +54,7 @@ El proveedor Paper usa el motor local determinista, permite únicamente `ANALYZE
 El constructor inteligente de Minecraft se desarrollará más adelante en un repositorio independiente. AETHERIUM-AI podrá ofrecerle servicios de análisis visual, planificación y razonamiento mediante su API. El constructor tendrá sus propios adaptadores de WorldEdit/FAWE, vista previa, límites, permisos, confirmación y reversión. No se incluye código de construcción del mundo en este repositorio inicial.
 
 ## Desarrollo
-- Java 21 como línea base.
+- Java 25 para los módulos compilados en esta línea.
 - Gradle multi-módulo.
 - Adaptadores opcionales y dependencias aisladas.
 - CI para compilación, pruebas y validación de manifiestos.
