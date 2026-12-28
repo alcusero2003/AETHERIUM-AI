@@ -12,15 +12,16 @@ allprojects {
 subprojects {
     apply plugin: 'java-library'
     java {
-        toolchain { languageVersion = JavaLanguageVersion.of(21) }
+        toolchain { languageVersion = JavaLanguageVersion.of(25) }
         withSourcesJar()
     }
     dependencies {
         testImplementation platform('org.junit:junit-bom:5.11.4')
         testImplementation 'org.junit.jupiter:junit-jupiter'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     }
     tasks.withType(JavaCompile).configureEach {
-        options.release = 21
+        options.release = 25
         options.encoding = 'UTF-8'
     }
     tasks.withType(Test).configureEach { useJUnitPlatform() }

@@ -19,17 +19,17 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "25"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.12.1"
+          gradle-version: "9.9.4"
       - name: Build and verify
         run: gradle clean build verifyProjectManifest --no-daemon
       - name: Upload compiled AETHERIUM-AI modules
         uses: actions/upload-artifact@v4
         with:
-          name: AETHERIUM-AI-0.3.0
+          name: AETHERIUM-AI-0.3.1-paper-26.4.1-java25
           path: aetherium-*/build/libs/*.jar
           if-no-files-found: error
           retention-days: 30
